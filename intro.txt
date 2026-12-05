@@ -1,0 +1,124 @@
+# React
+  - A JavaScript library for web user interfaces
+  - Concept: "A webpage is built using multiple components"
+  - Official documentation: https://react.dev
+  - A declarative library
+    - We describe what the UI should look like
+    - React figures out how to "update the DOM efficiently"
+  - React efficiently updates the UI
+    - Virtual DOM: Lightweight JS representation of Real DOM
+      - Diffing: Comparing the old Virtual DOM with the new Virtual DOM to identify the changes
+      - Reconciliation: React compares changes and updates the Real DOM efficiently
+      - Reference image: https://media.geeksforgeeks.org/wp-content/uploads/20241228111254637293/Diffing-Algorithm.jpg
+  - SPA (Single Page Application)
+    - Browser loads a "single HTML file"
+    - React updates the UI without full page reload
+    - Reference image: https://www.hestabit.com/blog/wp-content/uploads/2021/08/re-create-1024x536.jpg
+
+  --------------------------------------------------
+  - Setup
+    1. Download Node.js
+      - https://nodejs.org/en/download
+
+      - NPM (Node Package Manager)
+        - Used to install React and it's dependencies and also to run commands locally
+        - https://www.npmjs.com
+
+      - Verify in terminal:
+        - node -v (print the nodejs version installed)
+        - npm -v (print the npm version installed)
+
+      - Why Node.js now?
+        - React runs in the Browser
+        - Node.js is required to run development tools such as vite and npm
+      
+    2. Use Vite to create a new React project
+      - Vite: A frontend build tool that helps
+        - Create a react project
+        - Start development server
+        - Convert JSX into JavaScript
+        - https://vite.dev
+
+      - Run "npm create vite@latest" command
+        - Project: react-intro
+        - Framework: React
+        - Variant: JavaScript
+        - Linter: ESLint
+        - Other options: Select No
+        - Install with npm and start now?: Yes
+        - First time:
+          - Vite automatically starts the development server
+        - Second time and onwards:
+          - cd react-intro: Enter the project folder
+          - npm install: Install dependencies
+          - npm run dev: Start the development server
+
+  --------------------------------------------------
+  - Folder overview:
+    - index.html: Main HTML file of the application
+    - src: Source code of the React application
+      - assets: Images and other static resources
+      - App.jsx: Root component of the application
+      - App.css: Styles related to App component
+      - main.jsx:
+        - Entry point of the React application
+        - Renders React application into the root element
+      - index.css: Global styles
+    - package.json: Metadata and dependency information of the project
+    - node_modules: Dependency folder and files
+
+  --------------------------------------------------
+  - Components:
+    - Building block for React application
+    - Small reusable pieces of UI
+    - Features:
+      - Can be reused
+      - Can be nested
+    - Function component syntax:
+      function Component1() {
+        return (
+          <h1>Component 1</h1>
+        )
+      }
+      export default Component1
+      - Good practices:
+        - Naming convention: PascalCase
+        - Keep filename and component name same
+    - Component should return JSX
+    - To use a component in another file
+      1. Import the component
+      2. Syntax to access:
+        <Component1 />
+        <Component1></Component1>
+
+  - JSX
+    - JavaScript XML syntax
+    - Allows writing HTML-like syntax inside JavaScript
+    - Gets converted into JavaScript by React tooling
+    - Rules:
+      - Components can only return one JSX parent element
+        - If there are multiple elements, those should be grouped under a single parent element
+        - Can use React fragments (<></>) to wrap multiple elements under one parent element
+      - Use 'className' instead of class
+      - Self-closing tags either require / in the end or a closing tag
+        <img />
+        <img></img>
+      - Use {} to display variable/expressions
+        - Eg: <h1>{studentName}</h1>
+        - true, false, null, undefined do not render anything
+        - Comment {/*  */}
+
+  - Props ***:
+    - Makes components dynamic
+    - Data passed from the parent component to the child component (One way data flow)
+
+    - Pass props to the child component from the parent component
+      <Child1 prop1={value1} prop2="value2" />
+
+    - Accept props in the child component
+      function Child({prop1, prop2}) {
+        return (
+          <h1>Child component</h1>
+        )
+      }
+
