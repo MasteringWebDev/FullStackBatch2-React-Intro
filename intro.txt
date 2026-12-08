@@ -122,3 +122,72 @@
         )
       }
 
+  - Styling Components:
+    1. External styling: Create an external .css file and import the file in the component file
+    2. Inline styling: Create a style object with properties and values and assign it to the style prop
+
+  - Conditional Rendering ***
+    - Display different UI based on a condition
+    - Types:
+      1. Logical AND (&&): Best in scenarios where only if condition needs to be handled
+        {condition && (<h1>Test</h1>)}
+      2. Ternary Operator: Handles both if and else part
+        {condition ? (<h1>Hi</h1>) : (<h1>Bye</h1>)}
+      3. if else condition: Alternative for Ternary operator when "large JSX changes" need to be rendered for if and else part 
+
+  - Rendering List ***
+    - Display jsx multiple times with element values from an array
+    - Usually done using map()
+      - Iterates through array
+      - Creates JSX for every element
+      - Returns a new array of JSX elements
+    - Syntax:
+      {arr.map((element, index) => (
+        <h1 key={index}>{element}</h1>
+      ))}
+    - Ensure each child has a unique 'key'
+      - React requires a unique key for each rendered element
+        - Helps react identify elements uniquely
+        - Improves reconciliation performance
+
+    - Event Handling: Responding to user actions
+      - Syntax:
+        function handleClick() {
+          console.log('This was clicked')
+        }
+        <button onClick={handleClick}>Click me</button>
+      - Event handler changes in React JSX:
+        - Event handler should be in camelCase (onClick)
+        - {} instead of ""
+        - Function reference instead of Function call
+      - If arguments need to be passed
+        - Use a callback
+        - Example:
+        function handleClick(number) {
+          console.log('This was clicked', number)
+        }
+        <button onClick={() => handleClick(5)}>Click me</button>
+
+    - React components can have 2 types of data ***:
+      1. Props: Data received from the Parent component
+      2. State: Data belonging the component
+      - Rules:
+        - Component re-renders whenever there is any change in props/state
+        - State value should only be updated using its stateHandler
+
+    - State ***
+      - Data owned by the component 
+      - Used when data changes over time
+      - Updating state causes component re-render (State value should only be updated using its stateHandler)
+
+      - To create a state, 'useState' hook (imported from 'react' module)
+      - Syntax: const [state, stateHandler] = useState(defaultValue)
+        - state: State declared for the component
+        - stateHandler: Function used to update state
+        - defaultValue: Default value for the state
+
+      - State Handler is asynchronous in nature
+        - State updates are scheduled by React
+        - State does not update synchronously/immediately
+        - Hence, whenever the next state handler needs the updated state from the previous state handler, use callback syntax
+          - stateHandler((prevState) => prevState + 1)
